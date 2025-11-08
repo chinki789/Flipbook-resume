@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHINKI | Flipbook Resume</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #001a33 0%, #000814 100%);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #111;
+    }
+
+    /* Hacker code background animation */
+    .hacker-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000814;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .hacker-bg span {
+      position: absolute;
+      color: rgba(0, 255, 255, 0.25);
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      animation: drop 8s linear infinite;
+    }
+
+    @keyframes drop {
+      0% { transform: translateY(-10%); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* Flipbook container */
+    .book {
+      width: 700px;
+      height: 480px;
+      position: relative;
+      perspective: 2000px;
+      z-index: 10;
+    }
+
+    .page {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom right, #ffffff, #E0FFFF);
+      color: #000;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: left;
+      transition: transform 1s ease, z-index 1s ease;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+      border: 3px solid rgba(0, 255, 255, 0.7);
+      border-radius: 12px;
+      padding: 45px 50px;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      overflow-y: auto;
+    }
+
+    .page.flipped {
+      transform: rotateY(-180deg);
+      z-index: 0 !important;
+    }
+
+    .page h2 {
+      margin: 0 0 12px;
+      font-size: 1.7em;
+      color: #004e98;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #00c6ff;
+      padding-bottom: 6px;
+    }
+
+    .page p, .page li {
+      font-size: 1em;
+      line-height: 1.6;
+    }
+
+    .page ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 8px;
+    }
+
+    .education-item {
+      margin-bottom: 18px;
+    }
+
+    .education-item b {
+      font-size: 1.05em;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: -60px;
+      text-align: center;
+      width: 100%;
+    }
+
+    button {
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      border: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px #00c6ff;
+    }
+
+    /* Page-specific backgrounds */
+    .cover, .thankyou {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .cover h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.8em;
+      color: #004e98;
+      margin-bottom: 12px;
+    }
+
+    .cover p {
+      color: #0072ff;
+      font-size: 1.3em;
+      font-weight: 600;
+    }
+
+    .thankyou h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2em;
+      color: #004e98;
+    }
+
+    .thankyou p {
+      color: #0072ff;
+      font-size: 1.1em;
+    }
+
+    .proj li b {
+      color: #004e98;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Hacker background -->
+  <div class="hacker-bg" id="hacker-bg"></div>
+
+  <div class="book">
+    <!-- Cover Page -->
+    <div class="page cover">
+      <h1>CHINKI</h1>
+      <p>Innovating the Future with AI, Blockchain & Intelligence</p>
+    </div>
+
+    <!-- Profile Page -->
+    <div class="page intro">
+      <h2>Profile</h2>
+      <p><b>📞</b> +91-9050888789 | <b>✉️</b> chinkisinghal789@email.com</p>
+      <p><b>🌐</b> Leetcode | LinkedIn | GitHub</p>
+      <hr>
+      <p>Electronics and Communication Engineering undergraduate specializing in Artificial Intelligence at IGDTUW. Skilled in building intelligent systems using AI, blockchain, and software engineering for impactful solutions. Passionate about problem-solving, innovation, and developing data-driven, future-ready applications.</p>
+    </div>
+
+    <!-- Education Page -->
+    <div class="page edu">
+      <h2>Education</h2>
+      <div class="education-item">
+        <b>Indira Gandhi Delhi Technical University for Women (IGDTUW)</b>
+        <p>B.Tech in ECE (AI) | Aug 2024 - May 2028 | CGPA: 9.31</p>
+      </div>
+      <div class="education-item">
+        <b>Ideal Senior Secondary School</b>
+        <p>Class XII (PCM + PE) | Apr 2022 - Mar 2023 | 86.2%</p>
+      </div>
+      <div class="education-item">
+        <b>BRCM Public School, Bahal</b>
+        <p>Class X | Apr 2020 - Mar 2021 | 95.6%</p>
+      </div>
+    </div>
+
+    <!-- Experience Page -->
+    <div class="page exp">
+      <h2>Experience</h2>
+      <p><b>FAIRPRESS | AI Intern</b> — Jul 2025 – </p>
+      <ul>
+        <li>Assisting in building an AI tool to detect bias & misinformation using Hugging Face API and Streamlit.</li>
+        <li>Worked on text summarization, sentiment detection, and bias identification algorithms.</li>
+        <li>Collaborated with a 6-member team to design front-end dashboards with bias visualization and score indicators.</li>
+      </ul>
+    </div>
+
+    <!-- Projects Page -->
+    <div class="page proj">
+      <h2>Projects</h2>
+      <ul>
+        <li><b>FAIRPRESS</b> — AI Bias Detection Tool<br>
+        Built an AI-powered tool that detects misinformation using NLP models from Hugging Face and Streamlit UI with bias scores and sentiment analysis charts.</li><br>
+        <li><b>StudySphere</b> — AI Learning Platform<br>
+        Created a React-based AI educational platform integrating OpenAI API for generating topic-wise learning summaries, videos, and quizzes.</li><br>
+        <li><b>MineChain</b> — Blockchain Mining Tracker<br>
+        Developed a Solidity-based blockchain system to securely verify mining operations and generate real-time mining reports.</li>
+      </ul>
+    </div>
+
+    <!-- Skills & Achievements Page -->
+    <div class="page skills">
+      <h2>Skills & Achievements</h2>
+      <p><b>Languages:</b> C/C++, Python, HTML/CSS</p>
+      <p><b>Developer Tools:</b> Git, VS Code, Streamlit, PyCharm</p>
+      <p><b>Soft Skills:</b> Problem Solving, Communication, Leadership, Decision Making</p>
+      <br>
+      <h3>Achievements & Extracurricular</h3>
+      <ul>
+        <li>🏆 Finalist — InnovEarth Ideathon</li>
+        <li>🎯 Campus Ambassador — Google Student Program</li>
+        <li>⚽ Sponsorship Member — Synergy (Sports Society, IGDTUW)</li>
+        <li>👩‍💻 HR Member — MyseedIGDTUW (Tech Society)</li>
+        <li>💡 Solved 50+ DSA problems across Leetcode </li>
+      </ul>
+    </div>
+
+    <!-- Thank You Page -->
+    <div class="page thankyou">
+      <h2>Thank You!</h2>
+      <p>Let’s Connect and Build Something Awesome 🚀</p>
+      <p style="margin-top:20px; font-size:1em;">📧 chinkisinghal789@email.com</p>
+      <p>🌐 LinkedIn | GitHub | Leetcode</p>
+    </div>
+
+    <!-- Flipbook controls -->
+    <div class="controls">
+      <button id="prev">⬅ Prev</button>
+      <button id="next">Next ➡</button>
+    </div>
+  </div>
+
+  <script>
+    // Flipbook Controls
+    const pages = document.querySelectorAll('.page');
+    let current = 0;
+    pages.forEach((page, i) => page.style.zIndex = pages.length - i);
+
+    document.getElementById('next').addEventListener('click', () => {
+      if (current < pages.length - 1) {
+        pages[current].classList.add('flipped');
+        current++;
+      }
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      if (current > 0) {
+        current--;
+        pages[current].classList.remove('flipped');
+      }
+    });
+
+    // Hacker code rain effect
+    const hackerBg = document.getElementById('hacker-bg');
+    const chars = "01<>$#%&@?";
+    const numSpans = 150;
+    for (let i = 0; i < numSpans; i++) {
+      const span = document.createElement('span');
+      span.textContent = chars.charAt(Math.floor(Math.random() * chars.length));
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDelay = Math.random() * 10 + "s";
+      span.style.fontSize = Math.random() * 16 + 10 + "px";
+      hackerBg.appendChild(span);
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
